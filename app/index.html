@@ -1834,6 +1834,14 @@ function factNoteFor(c, text, said) {
    "I think you have reflux". Given no question, a small model reaches for a scripted question or a
    story line. A clinical reviewer saw that on 2026-11-16. The note asks for a short reaction. */
 const STATEMENT_NOTE = "\n\n[Only you see this note. The doctor said something to you. It is not a question. React as this person would, in one short sentence, or two at most. Choose ONE: show how it makes you feel, or say you understand, or ask one thing about it that the doctor did not explain. If your instructions give words or a question for this moment, use them. What the doctor said in plain words you understood: do not ask what those words mean. If the doctor was rude, show that it hurts or upsets you. Do not repeat what you said before. Do not tell facts from your story that the doctor did not ask for.]";
+// "Okay." "Thank you for telling me all that.": the doctor only takes note. There is nothing to react to,
+// and the statement note made a small model repeat its story or write "[The doctor has not spoken yet]"
+// (replay probes, 2026-12-20). A word or two is the whole answer.
+const ACK_NOTE = "\n\n[Only you see this note. The doctor only said a word to show they heard you. Answer with a few words, as this person would (okay, doctor; or: thank you, doctor). Tell no facts, ask nothing, and do not repeat what you said before.]";
+function isAck(text) {
+  const rest = String(text || "").trim().replace(SAY_LEAD, "").trim().replace(SAY_NAME, "").replace(SAY_LEAD, "").trim();
+  return !rest || (SAY_SHORT.test(rest) && rest.split(/\s+/).length <= 8);
+}
 // "I think you may have a pocket of pus inside your liver, and that is why you are sick": the doctor tells.
 // "why", "which" and "what" inside it do not make it a question (kasozi, srisuk, tumwine, 2026-12-19).
 const SAY_TELLS = /^(i think|i believe|i suspect|i am (worried|concerned|afraid)|i'm (worried|concerned|afraid)|it (looks|seems|sounds) like|this (is|looks like|could be|may be|might be)|(you|he|she) (may|might|probably|most likely) ha(ve|s)|most likely)\b/i;
@@ -1902,7 +1910,8 @@ function cueSaid(q, reply) {
   // no), and a shared word that is not a question word ("What will you do to me?" is not "What is
   // happening to me?")
   const one = x => ({ kind: cueKind(x), w: cueWords(x) });
-  const asks = parts(reply).filter(x => x.trim().endsWith("?") && x.trim().split(/\s+/).length >= 3).map(one);
+  // ("Oh, a stroke?" is that reaction too: a filler word first does not make it the case's question)
+  const asks = parts(reply).filter(x => x.trim().endsWith("?") && x.trim().replace(CUE_FILL, "").split(/\s+/).length >= 3).map(one);
   return parts(q).map(one).filter(c => c.w.size).some(c => asks.some(a => {
     if (a.kind !== c.kind) return false;
     const shared = [...c.w].filter(w => a.w.has(w));
@@ -1971,7 +1980,7 @@ function todayText(d = new Date()) {
    that are done leave the instructions instead (systemPrompt with spentCues): a note that said "do not
    ask this again" quoted the question, and the model asked it anyway. */
 function factNote(c, text, said) {
-  return isStatement(text) ? STATEMENT_NOTE : factNoteFor(c, text, said);
+  return isStatement(text) ? (isAck(text) ? ACK_NOTE : STATEMENT_NOTE) : factNoteFor(c, text, said);
 }
 
 function markCovered(text) {
