@@ -81,7 +81,8 @@ def cell(p):
     return (f"{v:.0f}" if abs(v - round(v)) < 0.05 else f"{v:.1f}") + f"% ({p[0]}/{p[1]})"
 
 def gates():
-    return json.load(open(os.path.join(HERE, "gates.json")))
+    # An edition with a stronger patient model can set its own, higher bars (VSP_GATES).
+    return json.load(open(os.environ.get("VSP_GATES") or os.path.join(HERE, "gates.json")))
 
 def check(m, case=False):
     """The gates this set of measures fails, as (measure, rate, bar) tuples. For one case, a
