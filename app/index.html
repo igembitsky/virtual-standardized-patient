@@ -1920,7 +1920,7 @@ const CUE_GENERIC = new Set(["acute", "chronic", "severe", "mild", "with", "from
 const CUE_STOP = new Set("is it a an the doctor doc musawo sir madam you me my i to of or and be will can could would do does did he she they we our your his her please so oh well just".split(" "));
 const cueWords = t => new Set((String(t).toLowerCase().match(/[\p{L}\p{N}']+/gu) || []).filter(w => !CUE_STOP.has(w)));
 const CUE_WH = new Set(["what", "why", "how", "when", "where", "which", "who", "whom", "whose"]);
-const CUE_FILL = /^\s*((and|but|so|please|then|oh|ok|okay|well|now|doctor|doc|musawo|sir|madam|thank you|thanks)\b[\s,.!]*)*/i;
+const CUE_FILL = /^\s*((and|but|so|please|then|oh|no|heavens|dear|goodness|my god|god|ok|okay|well|now|doctor|doc|musawo|sir|madam|thank you|thanks)\b[\s,.!]*)*/i;
 function cueKind(x) {
   // "Please, tell me, what is happening to him?" is a what question too: a question word in the first four
   const w = (String(x).replace(CUE_FILL, "").toLowerCase().match(/[a-z]+/g) || []).slice(0, 4).find(t => CUE_WH.has(t));
