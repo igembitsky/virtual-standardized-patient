@@ -1553,18 +1553,18 @@ async function handleTurn(text) {
 const EXAMS = [
   ["General", [["General appearance", "general, looks, appearance, inspection, inspect, observe, observation, overall, bmi, weight, height, how they look, look at patient, look at the patient, general look"], ["Hydration", "dehydrated, dehydration, mucous membranes, turgor, skin turgor, skin pinch, sunken eyes, fontanelle, fluid status, volume status, hydration status, fluid balance, dry mouth, mouth dryness, ~capillary refill, ~cap refill, ~crt"],
     ["Rest of the examination", "=rest of exam, =rest of the exam, =the rest of the exam, =rest of examination, =the rest of the examination, =rest of the body, =rest of body, =remaining exam, =remaining examination, =remaining systems, =other systems, =all other systems, =all systems, =full exam, =full examination, =full physical, =full physical exam, =full physical examination, =complete exam, =complete examination, =complete physical, =physical exam, =physical examination, =head to toe, =everything else, =anything else, =other findings, =any other findings, =other examination findings, =the rest, =otherwise, =other"]]],
-  ["Head and neck", [["Head and face", "head, face, scalp, facial symmetry, facial droop, facial weakness, eyebrows, eyebrow"], ["Eyes", "eye, pupils, sclera, conjunctiva, cornea, corneal, fundi, jaundice, icterus, ophthalmoscope, ophthalmoscopy, fundoscopy, funduscopy, eyelids, eyelid, lids, ptosis"],
-    ["Ears", "ear, ear drum, otoscope, hearing"], ["Nose and sinuses", "nose, sinus, sinuses, frontal, maxillary, nostrils, nasal, sinus tenderness, tender sinuses, facial tenderness, face tenderness, facial pain"],
-    ["Mouth and throat", "mouth, throat, tonsils, teeth, tongue, oral thrush, thrush, pharynx, oropharynx, gums, lips, airway, breath smell, oral cavity, oral mucosa, buccal mucosa, mucosa, inside the mouth, palate, uvula"], ["Neck and thyroid", "neck, thyroid, goitre, goiter, jvp, jugular, neck veins, trachea, tracheal, meningism, neck stiffness, nuchal rigidity, kernig, brudzinski"],
+  ["Head and neck", [["Head and face", "head, face, scalp, facial symmetry, facial droop, facial weakness, eyebrows, eyebrow"], ["Eyes", "eye, pupils, sclera, conjunctiva, cornea, corneal, fundi, jaundice, icterus, ophthalmoscope, ophthalmoscopy, fundoscopy, funduscopy, eyelids, eyelid, lids, ptosis, ~pupils, ~pupil"],
+    ["Ears", "ear, ear drum, otoscope, hearing"], ["Nose and sinuses", "nose, sinus, sinuses, frontal, maxillary, nostrils, nasal, sinus tenderness, tender sinuses, facial tenderness, face tenderness, facial pain, press face, press the face, press on the face"],
+    ["Mouth and throat", "mouth, throat, tonsils, teeth, tongue, oral thrush, thrush, pharynx, oropharynx, gums, lips, airway, breath smell, oral cavity, oral mucosa, buccal mucosa, mucosa, inside the mouth, palate, uvula"], ["Neck and thyroid", "neck, thyroid, goitre, goiter, jvp, jugular, neck veins, trachea, tracheal, meningism, neck stiffness, nuchal rigidity, kernig, brudzinski, head lift, lift the head, lift head, neck strength, neck muscles, neck flexion, throat area, front of the neck, front of neck"],
     ["Lymph nodes", "lymph, nodes, glands, neck glands, axilla, axillae, axillary, lymphadenopathy"]]],
   ["Chest", [["Chest and lungs", "chest, lungs, lung, breathing, respiratory, breath sounds, auscultation, auscultate, percussion, percuss"], ["Heart", "cardiac, heart sounds, murmur, cardiovascular, cardiovascular system, cvs"], ["Breasts", "breast"]]],
   ["Abdomen and pelvis", [["Abdomen", "belly, tummy, stomach, liver, spleen, abdominal, murphy, murphy sign, murphys sign, rebound, rebound tenderness, guarding"], ["Back and flanks", "back, spine, flank, kidneys, kidney, kidney percussion, costovertebral, cva, renal angle, kidney punch, renal punch, cva tenderness, costovertebral angle, costovertebral angle tenderness, renal angle tenderness, flank tenderness, loin, loins, loin tenderness"],
     ["Rectal", "rectum, dre, pr, pr exam, per rectum, digital rectal, back passage, prostate, anal tone, anus, anal"], ["Pelvic and genital", "pelvic, genital, vaginal, speculum, bimanual, cervix, penis, scrotum, testes, urethral meatus, urethra"]]],
-  ["Limbs and skin", [["Arms and hands", "arms, hands, wrists, palms, palm, upper limbs, =fingers, =finger, =left arm, =right arm, =right hand"], ["Legs and feet", "legs, feet, foot, right foot, left foot, calves, calf, calf tenderness, ankles, ankle, ankle swelling, leg swelling, swollen ankles, swollen legs, toes, oedema, edema, pitting oedema, pitting edema, pedal oedema, pedal edema, lower limbs"],
+  ["Limbs and skin", [["Arms and hands", "arms, hands, wrists, palms, palm, upper limbs, =fingers, =finger, =left arm, =right arm, =right hand, =left hand"], ["Legs and feet", "legs, feet, foot, right foot, left foot, calves, calf, calf tenderness, ankles, ankle, ankle swelling, leg swelling, swollen ankles, swollen legs, toes, oedema, edema, pitting oedema, pitting edema, pedal oedema, pedal edema, lower limbs"],
     ["Peripheral pulses", "pulses, pulse, radial pulse, radial, dorsalis pedis, pedal pulses, foot pulses, femoral pulse, perfusion, capillary refill, cap refill, crt"], ["Skin", "rash, colour, color, diaphoresis, sweating, sweaty, clammy, bruising, bruise, bruises, pallor, cyanosis, scars, scar"], ["Nails", "clubbing, fingertips, fingernails, ~fingers, ~finger"],
     ["Joints and muscles", "joints, musculoskeletal, range of motion, muscles, knees, knee, hips, hip, shoulders, shoulder, elbows, elbow"]]],
-  ["Nervous system and mind", [["Nervous system", "neuro, neurological, reflexes, cranial nerves, power, strength, limb strength, muscle strength, sensation, gcs, glasgow, glasgow coma scale, level of consciousness, consciousness, conscious level, avpu, ~pupils, ~pupil, consciousness level"],
-    ["Gait and balance", "gait, walk, balance, romberg"], ["Mental state", "affect, mood, orientation, alertness, speech, facial expression, demeanour, demeanor, mental status, ~gcs, ~glasgow, ~glasgow coma scale, ~level of consciousness, ~conscious level, ~consciousness, ~avpu, ~consciousness level"],
+  ["Nervous system and mind", [["Nervous system", "neuro, neurological, reflexes, cranial nerves, power, strength, limb strength, muscle strength, sensation, gcs, glasgow, glasgow coma scale, level of consciousness, consciousness, conscious level, avpu, ~pupils, ~pupil, consciousness level, knee reflexes, knee reflex, knee jerk, knee jerks, ankle jerk, ankle jerks, ankle reflexes, leg reflexes, arm reflexes, tendon reflexes, plantar reflex, plantar response, babinski"],
+    ["Gait and balance", "gait, walk, balance, romberg"], ["Mental state", "affect, mood, orientation, alertness, speech, facial expression, demeanour, demeanor, mental status, ~gcs, ~glasgow, ~glasgow coma scale, ~level of consciousness, ~conscious level, ~consciousness, ~avpu, ~consciousness level, ~alert, ~lethargic, ~awake"],
     ["Depression screening", "phq, phq-9, phq9, questionnaire, phq score, phq-9 score, phq9 score, depression screen, depression score"], ["Cognition screening", "memory, mini mental, moca"]]]
 ];
 const EXAM_ITEMS = EXAMS.flatMap(([group, items]) => items.map(([name, syn]) => {
@@ -1590,8 +1590,11 @@ const CASE_EXAM_WORDS = {
   "free fluid": "shifting dullness, fluid thrill, fluid wave",
   "apex beat": "apical impulse, apex, apical beat",
   "precordium": "front of chest, front of the chest, praecordium",
-  "index finger": "fingertip, finger tip"
+  "index finger": "fingertip, finger tip",
+  "air entry": "breath sounds, air movement"
 };
+/* Words that open an examination only when nothing else matches what was typed. */
+const LAST_EXAM_WORDS = { "uterus": "pelvic and genital", "womb": "pelvic and genital", "stethoscope": "heart" };
 function caseExamWords(key) {
   const parts = [key, ...key.split(/ or | and /).map(p => p.trim())];
   const extra = parts.flatMap(p => (CASE_EXAM_WORDS[p] || "").split(",").map(w => w.trim()).filter(Boolean));
@@ -1602,20 +1605,22 @@ function examSetup(c) {
   app.examMiss = c.examine.otherwise || null;
   Object.entries(c.examine).forEach(([key, text]) => {
     if (key === "otherwise") return;
-    const hit = examFind(key);
+    const hit = examFind(key, true);
     if (hit) hit.finding = text;
-    else app.exams.push({ group: "This case", name: key.charAt(0).toUpperCase() + key.slice(1), words: caseExamWords(key), finding: text });
+    else { const words = caseExamWords(key); app.exams.push({ group: "This case", name: key.charAt(0).toUpperCase() + key.slice(1), words, own: words.filter(w => !key.includes(w)), finding: text }); }
   });
   // the ~ words join an examination whose finding uses one of them, and win over the same word elsewhere
   app.exams.forEach(it => {
     const said = it.finding ? plainWords(it.finding) : "";
     it.strong = (it.maybe || []).some(w => wordHit(said, w)) ? it.maybe : [];
     it.words.push(...it.strong);
+    // the other words of a case's own examination win over the same word in the standard list
+    if (it.own) it.strong = it.own;
   });
 }
 /* Deterministic. An exact word first, then a word that starts with what was typed,
    then a word that contains it. Short fragments never match by containment. */
-function examFind(q) {
+function examFind(q, setup) {
   q = q.toLowerCase().replace(/[^a-z0-9 -]/g, "").replace(/\s+/g, " ").trim();
   if (!q) return null;
   const L = app.exams;
@@ -1623,7 +1628,8 @@ function examFind(q) {
          L.find(it => it.words.includes(q) || (it.exact || []).includes(q)) ||
          L.find(it => it.words.some(w => w.startsWith(q))) ||
          (q.length >= 3 ? L.find(it => it.words.some(w => w.includes(q))) : null) ||
-         firstNamed(L, q);
+         firstNamed(L, q) ||
+         (!setup && LAST_EXAM_WORDS[q] ? L.find(it => it.name.toLowerCase() === LAST_EXAM_WORDS[q]) : null) || null;
 }
 /* For a phrase such as "skin inspection" or "cardiac auscultation", the part named first wins.
    A word of three letters (gcs, cva, phq) counts only as a whole word: "gcs pupils", "cva tenderness". */
